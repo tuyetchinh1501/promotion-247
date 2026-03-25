@@ -310,11 +310,14 @@ tr:hover td { background: #F8FAFB; }
 </ul>
 
 <h3>Ngân sách</h3>
-<ul>
-<li>300,000 VND/thợ x 500 thợ = <strong>150,000,000 VND</strong> (pilot)</li>
-<li>Ngân sách tối đa tài khoản tạm giữ: <strong>50,000,000 VND</strong></li>
-<li>Bao gồm: 200K tài khoản khả dụng + 100K tài khoản tạm giữ</li>
-</ul>
+<div class="callout-warn"><strong>Tổng ngân sách tiền thật chi ra: 50,000,000 VND</strong> (tối đa 500 thợ x 100K/thợ)</div>
+<table>
+<tr><th>Hạng mục</th><th>Tính chất</th><th>Chi tiết</th></tr>
+<tr><td><strong>Miễn phí sàn 3 tháng</strong></td><td>Miễn thu phí - KHÔNG chi tiền thật</td><td>247 không thu phí sàn 5% trong 3 tháng đầu. Đây là chi phí cơ hội (doanh thu chưa thu), không phải ngân sách chi ra.</td></tr>
+<tr><td><strong>200K tài khoản khả dụng</strong></td><td>Tín dụng trừ phí sàn - KHÔNG rút tiền mặt</td><td>Tặng đầu tháng thứ 4. Dùng để trừ phí sàn 5% trên mỗi đơn. Nếu thợ nhận nhiều đơn, 200K sẽ nhanh hết. Hết 200K thì tính phí sàn bình thường. <strong>Không phải tiền thật chi ra.</strong></td></tr>
+<tr><td><strong>100K tài khoản tạm giữ</strong></td><td><strong>Tiền thật - rút được</strong></td><td>Cộng ngay khi đăng ký, khóa cho đến khi đạt 10 đơn hợp lệ. Mở khóa xong thợ rút về tài khoản ngân hàng. <strong>Đây là khoản chi thật duy nhất.</strong></td></tr>
+<tr><td colspan="2"><strong>Tổng ngân sách tiền thật tối đa</strong></td><td><strong>100K x 500 thợ = 50,000,000 VND</strong></td></tr>
+</table>
 </div>
 
 <!-- ==================== SECTION 2 ==================== -->
@@ -390,20 +393,23 @@ tr:hover td { background: #F8FAFB; }
 <tr><td>Tài khoản</td><td>Tài khoản khả dụng - dùng để trừ phí sàn 5%</td></tr>
 <tr><td>Tâm lý học</td><td><strong>Endowment Effect</strong> - Khi đã "sở hữu" 200K, thợ sẽ không muốn rời đi</td></tr>
 </table>
+<div class="callout-warn"><strong>Lưu ý:</strong> 200K là tín dụng trừ phí sàn, KHÔNG phải tiền mặt, KHÔNG rút được. Thợ nhận nhiều đơn thì 200K nhanh hết. Hết rồi thì phí sàn tính bình thường.</div>
 <h4>Ví dụ tính toán:</h4>
 <ul>
 <li>Thợ làm 10 đơn/tháng, trung bình 500K/đơn</li>
 <li>Phí sàn 5% = 25K/đơn x 10 đơn = 250K/tháng</li>
-<li>200K bonus ≈ bù được ~0.8 tháng phí sàn → Thợ cảm giác được miễn phí thêm</li>
+<li>200K bonus bù được khoảng 8 đơn (25K x 8 = 200K) → sau đó tính phí sàn bình thường</li>
+<li>Thợ nhận ít đơn hơn → 200K kéo dài hơn. Thợ nhận nhiều đơn → 200K hết nhanh hơn</li>
 </ul>
 
 <h3>3.3. Thưởng 100,000 VND vào Tài khoản Tạm Giữ (Mở khóa sau 10 đơn)</h3>
 <table>
 <tr><th>Hạng mục</th><th>Chi tiết</th></tr>
 <tr><td>Số tiền</td><td>100,000 VND</td></tr>
+<tr><td>Tính chất</td><td><strong>Tiền thật, rút được</strong> sau khi mở khóa về tài khoản ngân hàng</td></tr>
 <tr><td>Tài khoản</td><td>Tài khoản tạm giữ (KHÔNG rút được cho đến khi đạt điều kiện)</td></tr>
-<tr><td>Điều kiện mở khóa</td><td>Hoàn thành 10 đơn hợp lệ</td></tr>
-<tr><td>Thời hạn</td><td>90 ngày kể từ ngày đăng ký</td></tr>
+<tr><td>Điều kiện mở khóa</td><td>Hoàn thành 10 đơn hợp lệ (có thể đạt ngay trong tháng đầu tiên nếu thợ nhận nhiều đơn)</td></tr>
+<tr><td>Thời hạn</td><td>90 ngày kể từ ngày đăng ký. Không đạt 10 đơn trong 90 ngày → thu hồi</td></tr>
 <tr><td>Ngân sách tối đa</td><td>50,000,000 VND (tương đương 500 thợ)</td></tr>
 <tr><td>Tâm lý học</td><td><strong>Goal-Gradient Effect</strong> - Càng gần 10 đơn, thợ càng cố gắng</td></tr>
 </table>
@@ -452,10 +458,11 @@ tr:hover td { background: #F8FAFB; }
 <h3>3.4. Tổng hợp dòng tiền</h3>
 <table>
 <tr><th>Giai đoạn</th><th>Tháng 1-3</th><th>Tháng 4</th><th>Tháng 5+</th></tr>
-<tr><td>Phí sàn</td><td>Miễn phí 100%</td><td>Trừ từ 200K bonus</td><td>Thợ tự trả</td></tr>
-<tr><td>TK khả dụng</td><td>0</td><td>+200,000 VND</td><td>0</td></tr>
-<tr><td>TK tạm giữ</td><td>+100,000 VND (khóa)</td><td>Đang tiến trình</td><td>Mở khóa khi đạt 10 đơn</td></tr>
-<tr><td><em>Cảm nhận của thợ</em></td><td><em>"Hoàn toàn miễn phí"</em></td><td><em>"Vẫn được hỗ trợ"</em></td><td><em>"Đã quen, có thu nhập ổn định"</em></td></tr>
+<tr><td>Phí sàn</td><td>Miễn phí 100%</td><td>Trừ từ 200K tín dụng (hết thì tính bình thường)</td><td>Thợ tự trả</td></tr>
+<tr><td>TK khả dụng</td><td>0</td><td>+200,000 VND (tín dụng trừ phí sàn, không rút tiền mặt)</td><td>0 (đã dùng hết hoặc hết hạn)</td></tr>
+<tr><td>TK tạm giữ (100K)</td><td>+100,000 VND (khóa). Đạt 10 đơn → mở khóa rút tiền thật ngay</td><td colspan="2">Nếu chưa đạt 10 đơn → tiếp tục tiến trình. Quá 90 ngày không đạt → thu hồi</td></tr>
+<tr><td><em>Chi phí thật của 247</em></td><td colspan="3"><em>Chỉ 100K/thợ (tiền thật) + chi phí cơ hội miễn phí sàn. 200K là tín dụng nội bộ.</em></td></tr>
+<tr><td><em>Cảm nhận của thợ</em></td><td><em>"Hoàn toàn miễn phí, có 100K chờ mở khóa"</em></td><td><em>"Vẫn được hỗ trợ phí sàn"</em></td><td><em>"Đã quen, có thu nhập ổn định"</em></td></tr>
 </table>
 </div>
 
