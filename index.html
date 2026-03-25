@@ -269,12 +269,9 @@ tr:hover td { background: #F8FAFB; }
     <li><a href="#s5">Phễu chuyển đổi</a></li>
     <li><a href="#s6">Kịch bản nội dung</a></li>
     <li><a href="#s7">Xử lý phản đối</a></li>
-    <li><a href="#s8">Kế hoạch triển khai</a></li>
     <li><a href="#s9">KPI</a></li>
     <li><a href="#s10">Rủi ro và chống trục lợi</a></li>
-    <li><a href="#s11">Câu hỏi đã xác nhận</a></li>
-    <li><a href="#s12">Phụ lục - Nguyên lý tâm lý học</a></li>
-  </ol>
+      </ol>
 </div>
 
 <div class="container">
@@ -356,7 +353,7 @@ tr:hover td { background: #F8FAFB; }
 <tr><th>Giá trị</th><th>Chi tiết</th></tr>
 <tr><td>Bảo vệ KPI oan</td><td>Khách không có nhà, đổi lịch, từ chối → thợ không bị trừ điểm, không mất tiền</td></tr>
 <tr><td>Giải quyết tranh chấp 4 cấp</td><td>Nền tảng làm trọng tài trung lập, xử lý dựa trên bằng chứng</td></tr>
-<tr><td>Hỗ trợ thợ thay thế</td><td>Nếu thợ trước bỏ dở, 247 tìm thợ thay thế</td></tr>
+<tr><td>Không bị ép hoàn thành đơn bất hợp lý</td><td>Nếu có lý do chính đáng (bệnh, sự cố), thợ có thể từ chối tiếp tục mà không bị phạt - 247 sẽ điều phối thợ khác</td></tr>
 </table>
 
 <h3>2.5. Xây dựng "Hồ sơ năng lực số"</h3>
@@ -672,37 +669,6 @@ Còn [Y] đơn nữa để mở khóa 100,000 VND.<br>
 <p><strong>Q: Từ DSS Club qua có được gì?</strong><br>A: Huy hiệu DSS Elite, khởi điểm 4.0 sao, ưu tiên top 3 kết quả tìm kiếm.</p>
 </div>
 
-<!-- ==================== SECTION 8 ==================== -->
-<div class="section" id="s8">
-<h2>8. Kế hoạch triển khai</h2>
-
-<h3>8.1. Timeline</h3>
-<table>
-<tr><th>Tuần</th><th>Nhiệm vụ</th><th>Phụ trách</th><th>Output</th></tr>
-<tr><td>T1</td><td>Thiết kế pop-up UI/UX</td><td>CBO + CTO</td><td>Mockup + API spec</td></tr>
-<tr><td>T1</td><td>Dev hệ thống tài khoản (khả dụng + tạm giữ) - <strong>cần dev mới</strong></td><td>CTO (Dev)</td><td>Feature hoàn thành</td></tr>
-<tr><td>T1</td><td>Soạn nội dung push noti + Zalo template</td><td>CBO (MKT)</td><td>Content approved</td></tr>
-<tr><td>T1</td><td>Thiết lập luồng xác minh CCCD thủ công</td><td>COO + CTO</td><td>SOP xác minh</td></tr>
-<tr><td>T2</td><td>Tích hợp pop-up vào DSS Club (không mất phí)</td><td>CTO (Dev)</td><td>Build test</td></tr>
-<tr><td>T2</td><td>Training đội CSKH FAQ</td><td>COO (QA & ĐT)</td><td>SOP + Quiz</td></tr>
-<tr><td>T3</td><td>Go pilot 10% user DSS Club (HCM + HN)</td><td>CBO + CTO</td><td>A/B test</td></tr>
-<tr><td>T3</td><td>Theo dõi funnel, fix drop-off</td><td>CBO + COO</td><td>Dashboard daily</td></tr>
-<tr><td>T4</td><td>Đánh giá KPI pilot, quyết định scale</td><td>BOD + CBO + COO</td><td>Báo cáo pilot</td></tr>
-</table>
-
-<h3>8.2. Phân công RACI</h3>
-<table>
-<tr><th>Nhiệm vụ</th><th>R</th><th>A</th><th>C</th><th>I</th></tr>
-<tr><td>Thiết kế cơ chế thưởng</td><td>COO</td><td>BOD</td><td>CBO, CTO</td><td>TCKT</td></tr>
-<tr><td>Nội dung pop-up & MKT</td><td>CBO (MKT)</td><td>CBO</td><td>COO</td><td>BOD</td></tr>
-<tr><td>Dev hệ thống tài khoản</td><td>CTO (Dev)</td><td>CTO</td><td>COO, CBO</td><td>BOD</td></tr>
-<tr><td>Tích hợp DSS Club</td><td>CTO</td><td>CTO</td><td>DSS Club PM</td><td>CBO</td></tr>
-<tr><td>Xác minh CCCD</td><td>COO</td><td>COO</td><td>CTO</td><td>BOD</td></tr>
-<tr><td>Vận hành & QA</td><td>COO</td><td>COO</td><td>CBO</td><td>BOD</td></tr>
-<tr><td>Đối soát tài chính</td><td>TCKT</td><td>CFO</td><td>COO</td><td>BOD</td></tr>
-</table>
-</div>
-
 <!-- ==================== SECTION 9 ==================== -->
 <div class="section" id="s9">
 <h2>9. KPI</h2>
@@ -750,44 +716,6 @@ Còn [Y] đơn nữa để mở khóa 100,000 VND.<br>
 <tr><td>Đơn giá trị thấp bất thường (< 100K)</td><td>Không tính vào tiến trình</td></tr>
 <tr><td>Cùng 1 SĐT khách cho nhiều đơn</td><td>Flag + review</td></tr>
 <tr><td>Đơn không có ảnh nghiệm thu / đánh giá khách</td><td>Không tính vào tiến trình</td></tr>
-</table>
-</div>
-
-<!-- ==================== SECTION 11 ==================== -->
-<div class="section" id="s11">
-<h2>11. Câu hỏi đã xác nhận</h2>
-<div class="callout-confirmed">Các câu hỏi dưới đây đã được xác nhận ngày 2026-03-25.</div>
-
-<table>
-<tr><th>#</th><th>Câu hỏi</th><th>Trả lời</th><th>TT</th></tr>
-<tr><td>1</td><td>DSS Club đồng ý tích hợp pop-up? Chi phí?</td><td><strong>Đồng ý, không mất phí.</strong> Cùng hệ sinh thái DSS.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
-<tr><td>2</td><td>Hệ thống tài khoản có sẵn?</td><td><strong>Cần dev mới.</strong> CTO lên timeline.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
-<tr><td>3</td><td>CCCD verification tự động/thủ công?</td><td><strong>Thủ công.</strong> Đội vận hành xác minh.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
-<tr><td>4</td><td>200K cho rút tiền mặt?</td><td><strong>Dùng trừ phí sàn 5%.</strong> Tặng tháng thứ 4.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
-<tr><td>5</td><td>QA xác nhận đơn - tiêu chí?</td><td><strong>Hoàn thành + Ảnh nghiệm thu + Đánh giá khách + 0 khiếu nại.</strong></td><td><span class="tag tag-confirmed">✅</span></td></tr>
-<tr><td>6</td><td>100K tạm giữ - cơ chế?</td><td><strong>Mở khóa rút về tài khoản NH</strong> sau 10 đơn. Budget max 50 triệu.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
-<tr><td>7</td><td>Giới hạn thợ/khu vực?</td><td><strong>Tối đa 500 thợ</strong> cho HCM + HN.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
-<tr><td>8</td><td>Referral bonus?</td><td><strong>Chưa có.</strong> Đánh giá sau pilot.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
-</table>
-</div>
-
-<!-- ==================== SECTION 12 ==================== -->
-<div class="section" id="s12">
-<h2>Phụ lục: Nguyên lý tâm lý học đã áp dụng</h2>
-<table>
-<tr><th>#</th><th>Nguyên lý</th><th>Mô tả</th><th>Áp dụng</th></tr>
-<tr><td>1</td><td><strong>Zero-Price Effect</strong></td><td>"Miễn phí" hấp dẫn gấp bội</td><td>CTA "MIỄN PHÍ", miễn phí sàn 3 tháng</td></tr>
-<tr><td>2</td><td><strong>Loss Aversion</strong></td><td>Mất mát đau hơn được lợi</td><td>"Còn X ngày", "100K sắp hết hạn"</td></tr>
-<tr><td>3</td><td><strong>Endowment Effect</strong></td><td>Đã có thì không muốn mất</td><td>200K vào tài khoản → cảm thấy "sở hữu"</td></tr>
-<tr><td>4</td><td><strong>Goal-Gradient</strong></td><td>Càng gần đích càng cố gắng</td><td>Thanh tiến trình 8/10 đơn</td></tr>
-<tr><td>5</td><td><strong>Zeigarnik Effect</strong></td><td>Việc dở dang ám ảnh</td><td>Thanh tiến trình dở dang trên app</td></tr>
-<tr><td>6</td><td><strong>Anchoring</strong></td><td>Số đầu tiên neo nhận thức</td><td>"Tiết kiệm 750K" trước phí sàn</td></tr>
-<tr><td>7</td><td><strong>Bandwagon</strong></td><td>Nhiều người làm → đúng</td><td>"1,247 thợ đã tham gia"</td></tr>
-<tr><td>8</td><td><strong>Scarcity</strong></td><td>Khan hiếm tăng giá trị</td><td>"Tuần này", giới hạn 500 thợ</td></tr>
-<tr><td>9</td><td><strong>Commitment & Consistency</strong></td><td>Cam kết → nhất quán</td><td>Chọn ngành = micro-commitment</td></tr>
-<tr><td>10</td><td><strong>Social Proof</strong></td><td>Tin người giống mình</td><td>Đánh giá thợ cùng ngành, huy hiệu Elite</td></tr>
-<tr><td>11</td><td><strong>Status-Quo Bias</strong></td><td>Thích giữ nguyên trạng</td><td>Xử lý phản đối "đã có đủ khách"</td></tr>
-<tr><td>12</td><td><strong>Cobra Effect</strong></td><td>Khuyến khích sai → hành vi xấu</td><td>Anti-fraud: chỉ tính đơn hợp lệ</td></tr>
 </table>
 </div>
 
