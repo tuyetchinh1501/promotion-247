@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UX Demo - Promotion Kéo Thợ DSS Club → App 247</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex, nofollow">
+<title>Kịch Bản Promotion - Kéo Thợ DSS Club Sang App Lắp Đặt 247</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --primary: #008B98;
@@ -16,628 +17,473 @@
   --border: #E2E8F0;
   --white: #FFFFFF;
 }
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Roboto', sans-serif; background: #F0F4F5; color: var(--dark); line-height: 1.7; }
+h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; line-height: 1.3; }
 
-body {
-  font-family: 'Roboto', sans-serif;
-  background: #F0F4F5;
-  color: var(--dark);
-  padding: 24px;
+/* Page layout */
+.page-header {
+  background: linear-gradient(135deg, var(--primary), #006D77);
+  color: white;
+  padding: 48px 24px 40px;
+  text-align: center;
+}
+.page-header h1 { font-size: 28px; font-weight: 800; margin-bottom: 12px; }
+.page-header .meta { font-size: 13px; opacity: 0.85; }
+.page-header .meta strong { color: var(--secondary); }
+
+.container { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; }
+
+/* TOC */
+.toc {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 24px 28px;
+  margin: -20px auto 32px;
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+}
+.toc h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 12px; }
+.toc ol { padding-left: 20px; columns: 2; column-gap: 24px; }
+.toc li { font-size: 13px; padding: 3px 0; break-inside: avoid; }
+.toc a { color: var(--dark); text-decoration: none; }
+.toc a:hover { color: var(--primary); }
+
+/* Sections */
+.section { background: var(--white); border: 1px solid var(--border); padding: 32px; margin-bottom: 24px; }
+.section h2 {
+  font-size: 20px; font-weight: 700; color: var(--primary);
+  padding-bottom: 12px; border-bottom: 3px solid var(--primary);
+  margin-bottom: 24px;
+}
+.section h3 { font-size: 16px; font-weight: 700; color: var(--dark); margin: 28px 0 12px; }
+.section h3:first-of-type { margin-top: 0; }
+.section h4 { font-size: 14px; font-weight: 600; margin: 20px 0 8px; }
+
+/* Text */
+p { margin-bottom: 12px; font-size: 15px; }
+ul, ol { padding-left: 20px; margin-bottom: 12px; }
+li { margin-bottom: 4px; font-size: 15px; }
+strong { font-weight: 700; }
+code { background: #E8ECEE; padding: 2px 6px; font-size: 13px; font-family: 'Roboto Mono', monospace; }
+
+/* Callout */
+.callout {
+  background: #E6F5F7;
+  border-left: 4px solid var(--primary);
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.callout-warn {
+  background: #FFF8E1;
+  border-left: 4px solid var(--secondary);
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.callout-confirmed {
+  background: #E6F9F3;
+  border-left: 4px solid var(--success);
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 14px;
 }
 
-h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14px; }
+th { background: var(--primary); color: white; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 10px 14px; text-align: left; }
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:hover td { background: #F8FAFB; }
 
-.demo-page {
-  max-width: 420px;
+/* Tags */
+.tag { display: inline-block; padding: 2px 10px; font-size: 11px; font-weight: 600; font-family: 'Montserrat', sans-serif; }
+.tag-cao { background: #FDECEA; color: var(--error); }
+.tag-tb { background: #FFF8E1; color: #E67E22; }
+.tag-thap { background: #E6F9F3; color: var(--success); }
+.tag-confirmed { background: #E6F9F3; color: var(--success); }
+
+/* Mermaid placeholder */
+.mermaid-placeholder {
+  background: #F8FAFB;
+  border: 1px dashed var(--border);
+  padding: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: #999;
+  margin: 12px 0;
+}
+
+/* ======================== */
+/* INTERACTIVE UX DEMOS     */
+/* ======================== */
+.demo-wrapper {
+  background: #F0F4F5;
+  border: 2px solid var(--primary);
+  padding: 24px;
+  margin: 20px 0;
+  position: relative;
+}
+.demo-label {
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  background: var(--primary);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.demo-phone {
+  max-width: 380px;
   margin: 0 auto;
 }
 
-.section-label {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--primary);
-  margin: 40px 0 12px;
-  padding: 8px 0;
-  border-bottom: 2px solid var(--primary);
-}
-
-.section-label:first-child { margin-top: 0; }
-
-/* ==================== */
-/* POPUP SCREENS        */
-/* ==================== */
-
-.popup-overlay {
-  background: rgba(45, 52, 54, 0.6);
-  border-radius: 0;
-  padding: 32px 16px;
-  margin-bottom: 16px;
-}
-
+/* Popup */
+.popup-overlay { background: rgba(45,52,54,0.6); padding: 28px 14px; }
 .popup-card {
-  background: var(--white);
-  border-radius: 0;
-  padding: 28px 24px;
+  background: var(--white); padding: 24px 20px; position: relative; overflow: hidden;
   box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-  position: relative;
-  overflow: hidden;
+  animation: slideUp 0.4s ease-out;
 }
-
-.popup-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary), var(--secondary));
-}
-
-.popup-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--border);
-  background: var(--light);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  color: #999;
-  border-radius: 0;
-  transition: all 0.2s;
-}
-
+.popup-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+.popup-close { position:absolute; top:14px; right:14px; width:26px; height:26px; border:1px solid var(--border); background:var(--light); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:13px; color:#999; transition: all 0.2s; }
 .popup-close:hover { background: var(--error); color: white; border-color: var(--error); }
+.popup-badge { display:inline-block; background:var(--primary); color:white; font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:3px 10px; margin-bottom:14px; }
+.popup-title { font-family:'Montserrat',sans-serif; font-size:18px; font-weight:700; color:var(--dark); margin-bottom:6px; }
+.popup-subtitle { font-size:14px; color:#636e72; margin-bottom:18px; line-height:1.5; }
+.popup-subtitle strong { color: var(--primary); }
 
-.popup-badge {
-  display: inline-block;
-  background: var(--primary);
-  color: white;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  margin-bottom: 16px;
+.trade-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+.trade-btn { display:flex; align-items:center; gap:8px; padding:12px 14px; border:2px solid var(--border); background:var(--white); cursor:pointer; font-family:'Roboto',sans-serif; font-size:13px; font-weight:500; color:var(--dark); transition:all 0.15s; }
+.trade-btn:hover { border-color:var(--primary); background:#E6F5F7; }
+.trade-btn.selected { border-color:var(--primary); background:var(--primary); color:white; }
+.trade-btn:active { transform:scale(0.97); }
+.trade-btn .icon { font-size:18px; }
+.skip-btn { display:block; width:100%; padding:10px; border:none; background:none; color:#b2bec3; font-size:12px; cursor:pointer; }
+.skip-btn:hover { color:var(--error); }
+
+.benefit-list { list-style:none; padding:0; margin-bottom:16px; }
+.benefit-item { display:flex; align-items:flex-start; gap:8px; padding:6px 0; font-size:13px; line-height:1.5; }
+.benefit-item .check { flex-shrink:0; width:20px; height:20px; background:var(--success); color:white; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; margin-top:1px; }
+.social-proof { text-align:center; padding:8px; background:#FFF8E1; margin-bottom:16px; font-size:12px; color:#856404; font-weight:500; }
+.social-proof strong { color:var(--dark); }
+
+.cta-primary { display:block; width:100%; padding:14px; background:var(--primary); color:white; border:none; font-family:'Montserrat',sans-serif; font-size:15px; font-weight:700; cursor:pointer; text-align:center; transition:all 0.2s; }
+.cta-primary:hover { background:#006D77; transform:translateY(-1px); box-shadow:0 4px 12px rgba(0,139,152,0.3); }
+
+/* Unlock card */
+.unlock-card { background:var(--white); border:1px solid var(--border); overflow:hidden; }
+.unlock-header { background:var(--primary); padding:12px 18px; display:flex; align-items:center; justify-content:space-between; }
+.unlock-header-title { font-family:'Montserrat',sans-serif; font-size:12px; font-weight:600; color:white; }
+.unlock-amount { font-family:'Montserrat',sans-serif; font-size:16px; font-weight:700; color:var(--secondary); }
+.unlock-body { padding:18px; }
+.progress-info { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; }
+.progress-count { font-family:'Montserrat',sans-serif; font-size:26px; font-weight:700; color:var(--dark); }
+.progress-count span { font-size:13px; font-weight:500; color:#999; }
+.progress-label { font-size:12px; color:var(--primary); font-weight:500; }
+.progress-bar-bg { height:8px; background:#E8ECEE; margin:10px 0; overflow:hidden; }
+.progress-bar-fill { height:100%; background:linear-gradient(90deg,var(--primary),var(--success)); transition:width 1s ease-out; }
+.progress-message { font-size:13px; color:var(--dark); font-weight:500; }
+.progress-deadline { display:flex; align-items:center; gap:5px; font-size:12px; color:#e17055; font-weight:500; margin-top:6px; }
+.slider-wrapper { margin-top:16px; padding-top:14px; border-top:1px dashed var(--border); }
+.slider-label { font-size:11px; color:#999; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; font-weight:500; }
+.slider-input { width:100%; -webkit-appearance:none; height:5px; background:#E8ECEE; outline:none; cursor:pointer; }
+.slider-input::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; background:var(--primary); cursor:pointer; border:3px solid white; box-shadow:0 2px 6px rgba(0,0,0,0.2); }
+
+/* App Home */
+.app-home { background:var(--light); padding:14px; }
+.app-status-bar { display:flex; justify-content:space-between; align-items:center; padding:8px 0; margin-bottom:10px; }
+.app-greeting { font-family:'Montserrat',sans-serif; font-size:15px; font-weight:600; color:var(--dark); }
+.elite-badge { display:inline-flex; align-items:center; gap:4px; background:linear-gradient(135deg,#FFD700,#FDB813); color:var(--dark); font-family:'Montserrat',sans-serif; font-size:9px; font-weight:700; padding:3px 8px; }
+.app-banner { background:linear-gradient(90deg,var(--primary),#006D77); padding:10px 16px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.banner-item { display:flex; align-items:center; gap:5px; color:white; font-size:11px; font-weight:500; }
+.banner-divider { width:1px; height:18px; background:rgba(255,255,255,0.3); }
+.promo-card { background:var(--white); border:1px solid var(--border); overflow:hidden; margin-bottom:10px; }
+.promo-card-header { background:linear-gradient(135deg,var(--primary),#006D77); padding:14px 18px; }
+.promo-card-header h3 { font-size:13px; font-weight:700; color:white; margin:0; }
+.promo-card-body { padding:14px 18px; }
+.promo-row { display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid #F5F5F5; }
+.promo-row:last-child { border-bottom:none; }
+.promo-row-left { display:flex; align-items:center; gap:8px; font-size:13px; }
+.promo-row-left .emoji { font-size:16px; }
+.promo-row-right { font-family:'Montserrat',sans-serif; font-size:12px; font-weight:600; }
+.tag-active { background:#E6F9F3; color:var(--success); padding:2px 8px; font-size:10px; }
+.tag-pending { background:#FFF8E1; color:#F39C12; padding:2px 8px; font-size:10px; }
+.tag-locked { background:#F0F0F0; color:#999; padding:2px 8px; font-size:10px; }
+.mini-progress { width:100%; height:5px; background:#E8ECEE; margin-top:10px; overflow:hidden; }
+.mini-progress-fill { height:100%; background:linear-gradient(90deg,var(--primary),var(--success)); }
+.mini-progress-text { display:flex; justify-content:space-between; margin-top:4px; font-size:10px; color:#999; }
+.cta-secondary { display:block; width:100%; padding:12px; background:var(--primary); color:white; border:none; font-family:'Montserrat',sans-serif; font-size:13px; font-weight:700; cursor:pointer; text-align:center; transition:all 0.2s; }
+.cta-secondary:hover { background:#006D77; }
+
+/* Push Notif */
+.push-notif { background:var(--white); border:1px solid var(--border); padding:12px 14px; display:flex; gap:10px; align-items:flex-start; margin-bottom:8px; }
+.notif-icon { width:32px; height:32px; background:var(--primary); color:white; display:flex; align-items:center; justify-content:center; font-family:'Montserrat',sans-serif; font-size:9px; font-weight:700; flex-shrink:0; }
+.notif-content { flex:1; }
+.notif-app { font-size:10px; color:#999; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:1px; }
+.notif-text { font-size:12px; color:var(--dark); line-height:1.4; }
+.notif-time { font-size:10px; color:#b2bec3; flex-shrink:0; }
+
+@keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* Print */
+@media print {
+  .demo-wrapper { break-inside: avoid; }
+  .page-header { background: var(--primary) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
-.popup-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--dark);
-  margin-bottom: 8px;
-  line-height: 1.3;
+/* Responsive */
+@media (max-width: 600px) {
+  .page-header h1 { font-size: 22px; }
+  .section { padding: 20px 16px; }
+  .toc ol { columns: 1; }
+  table { font-size: 12px; }
+  th, td { padding: 8px 10px; }
+  .trade-grid { grid-template-columns: 1fr; }
 }
-
-.popup-subtitle {
-  font-size: 14px;
-  color: #636e72;
-  margin-bottom: 20px;
-  line-height: 1.5;
-}
-
-.popup-subtitle strong {
-  color: var(--primary);
-  font-weight: 500;
-}
-
-/* Trade selector buttons */
-.trade-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.trade-btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 16px;
-  border: 2px solid var(--border);
-  background: var(--white);
-  cursor: pointer;
-  font-family: 'Roboto', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--dark);
-  transition: all 0.2s;
-  border-radius: 0;
-}
-
-.trade-btn:hover {
-  border-color: var(--primary);
-  background: #E6F5F7;
-}
-
-.trade-btn.selected {
-  border-color: var(--primary);
-  background: var(--primary);
-  color: white;
-}
-
-.trade-btn .icon { font-size: 20px; }
-
-.skip-btn {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  border: none;
-  background: none;
-  color: #b2bec3;
-  font-size: 13px;
-  cursor: pointer;
-  transition: color 0.2s;
-}
-
-.skip-btn:hover { color: var(--error); }
-
-/* Benefits list */
-.benefit-list {
-  list-style: none;
-  margin-bottom: 20px;
-}
-
-.benefit-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 8px 0;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.benefit-item .check {
-  flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  background: var(--success);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 700;
-  margin-top: 1px;
-}
-
-.social-proof {
-  text-align: center;
-  padding: 10px;
-  background: #FFF8E1;
-  margin-bottom: 20px;
-  font-size: 13px;
-  color: #856404;
-  font-weight: 500;
-}
-
-.social-proof strong { color: var(--dark); }
-
-.cta-primary {
-  display: block;
-  width: 100%;
-  padding: 16px;
-  background: var(--primary);
-  color: white;
-  border: none;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  transition: all 0.2s;
-  text-align: center;
-  border-radius: 0;
-}
-
-.cta-primary:hover { background: #006D77; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,139,152,0.3); }
-
-/* ==================== */
-/* UNLOCK PROGRESS CARD */
-/* ==================== */
-
-.unlock-card {
-  background: var(--white);
-  border-radius: 0;
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-
-.unlock-header {
-  background: var(--primary);
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.unlock-header-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  color: white;
-  letter-spacing: 0.3px;
-}
-
-.unlock-amount {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--secondary);
-}
-
-.unlock-body { padding: 20px; }
-
-.progress-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 8px;
-}
-
-.progress-count {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--dark);
-}
-
-.progress-count span { font-size: 14px; font-weight: 500; color: #999; }
-
-.progress-label {
-  font-size: 13px;
-  color: var(--primary);
-  font-weight: 500;
-}
-
-.progress-bar-bg {
-  height: 10px;
-  background: #E8ECEE;
-  border-radius: 0;
-  margin: 12px 0;
-  overflow: hidden;
-  position: relative;
-}
-
-.progress-bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--primary), var(--success));
-  transition: width 1s ease-out;
-  position: relative;
-}
-
-.progress-bar-fill::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: white;
-  opacity: 0.6;
-}
-
-.progress-message {
-  font-size: 14px;
-  color: var(--dark);
-  font-weight: 500;
-  margin-bottom: 4px;
-}
-
-.progress-deadline {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: #e17055;
-  font-weight: 500;
-  margin-top: 8px;
-}
-
-/* Interactive slider */
-.slider-wrapper {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px dashed var(--border);
-}
-
-.slider-label {
-  font-size: 12px;
-  color: #999;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 8px;
-  font-weight: 500;
-}
-
-.slider-input {
-  width: 100%;
-  -webkit-appearance: none;
-  height: 6px;
-  background: #E8ECEE;
-  outline: none;
-  cursor: pointer;
-}
-
-.slider-input::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 24px;
-  height: 24px;
-  background: var(--primary);
-  cursor: pointer;
-  border: 3px solid white;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-}
-
-/* ==================== */
-/* APP HOME CARD        */
-/* ==================== */
-
-.app-home {
-  background: var(--light);
-  border-radius: 0;
-  padding: 16px;
-}
-
-.app-status-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 0;
-  margin-bottom: 12px;
-}
-
-.app-greeting {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--dark);
-}
-
-.elite-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: linear-gradient(135deg, #FFD700, #FDB813);
-  color: var(--dark);
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 4px 10px;
-  letter-spacing: 0.5px;
-}
-
-.promo-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 0;
-  overflow: hidden;
-  margin-bottom: 12px;
-}
-
-.promo-card-header {
-  background: linear-gradient(135deg, var(--primary), #006D77);
-  padding: 16px 20px;
-}
-
-.promo-card-header h3 {
-  font-size: 14px;
-  font-weight: 700;
-  color: white;
-  letter-spacing: 0.3px;
-}
-
-.promo-card-body { padding: 16px 20px; }
-
-.promo-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 0;
-  border-bottom: 1px solid #F5F5F5;
-}
-
-.promo-row:last-child { border-bottom: none; }
-
-.promo-row-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-}
-
-.promo-row-left .emoji { font-size: 18px; }
-
-.promo-row-right {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.tag-active {
-  background: #E6F9F3;
-  color: var(--success);
-  padding: 3px 10px;
-  font-size: 11px;
-}
-
-.tag-pending {
-  background: #FFF8E1;
-  color: #F39C12;
-  padding: 3px 10px;
-  font-size: 11px;
-}
-
-.tag-locked {
-  background: #F0F0F0;
-  color: #999;
-  padding: 3px 10px;
-  font-size: 11px;
-}
-
-.mini-progress {
-  width: 100%;
-  height: 6px;
-  background: #E8ECEE;
-  margin-top: 12px;
-  overflow: hidden;
-}
-
-.mini-progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--primary), var(--success));
-  transition: width 0.8s;
-}
-
-.mini-progress-text {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 6px;
-  font-size: 11px;
-  color: #999;
-}
-
-.cta-secondary {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  background: var(--primary);
-  color: white;
-  border: none;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  text-align: center;
-  margin-top: 12px;
-  transition: all 0.2s;
-}
-
-.cta-secondary:hover { background: #006D77; }
-
-/* ==================== */
-/* BANNER               */
-/* ==================== */
-
-.app-banner {
-  background: linear-gradient(90deg, var(--primary), #006D77);
-  padding: 12px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.banner-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: white;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.banner-divider {
-  width: 1px;
-  height: 20px;
-  background: rgba(255,255,255,0.3);
-}
-
-/* ==================== */
-/* PUSH NOTIFICATION    */
-/* ==================== */
-
-.notif-wrapper { margin-bottom: 10px; }
-
-.push-notif {
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 14px 16px;
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-}
-
-.notif-icon {
-  width: 36px;
-  height: 36px;
-  background: var(--primary);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.notif-content { flex: 1; }
-
-.notif-app {
-  font-size: 11px;
-  color: #999;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 2px;
-}
-
-.notif-text {
-  font-size: 13px;
-  color: var(--dark);
-  line-height: 1.4;
-}
-
-.notif-time {
-  font-size: 11px;
-  color: #b2bec3;
-  flex-shrink: 0;
-}
-
-/* Animations */
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.popup-card { animation: slideUp 0.4s ease-out; }
-
-/* Transitions for interactive */
-.trade-btn { transition: all 0.15s ease; }
-.trade-btn:active { transform: scale(0.97); }
-.cta-primary:active, .cta-secondary:active { transform: scale(0.98); }
 </style>
 </head>
 <body>
 
-<div class="demo-page">
+<!-- HEADER -->
+<div class="page-header">
+  <h1>Kịch Bản Promotion: Kéo Thợ DSS Club Sang App Lắp Đặt 247</h1>
+  <div class="meta">
+    <strong>Phiên bản:</strong> 1.3 &nbsp;|&nbsp; <strong>Ngày:</strong> 2026-03-25 &nbsp;|&nbsp; <strong>Bộ phận:</strong> CBO + COO &nbsp;|&nbsp; <strong>Trạng thái:</strong> <span style="color:var(--secondary)">CONFIRMED</span>
+  </div>
+</div>
 
-<!-- ======================================= -->
-<!-- SECTION: POP-UP MÀN HÌNH 1             -->
-<!-- ======================================= -->
-<div class="section-label">4.2 Pop-up - Màn hình 1: Lọc đối tượng</div>
+<!-- TOC -->
+<div class="toc">
+  <h3>Mục lục</h3>
+  <ol>
+    <li><a href="#s1">Tổng quan chương trình</a></li>
+    <li><a href="#s2">Giá trị nổi bật của 247 cho Thợ</a></li>
+    <li><a href="#s3">Cơ chế thưởng chi tiết</a></li>
+    <li><a href="#s4">Kịch bản Pop-up trên DSS Club</a></li>
+    <li><a href="#s5">Phễu chuyển đổi</a></li>
+    <li><a href="#s6">Kịch bản nội dung</a></li>
+    <li><a href="#s7">Xử lý phản đối</a></li>
+    <li><a href="#s8">Kế hoạch triển khai</a></li>
+    <li><a href="#s9">KPI</a></li>
+    <li><a href="#s10">Rủi ro và chống trục lợi</a></li>
+    <li><a href="#s11">Câu hỏi đã xác nhận</a></li>
+    <li><a href="#s12">Phụ lục - Nguyên lý tâm lý học</a></li>
+  </ol>
+</div>
 
+<div class="container">
+
+<!-- ==================== SECTION 1 ==================== -->
+<div class="section" id="s1">
+<h2>1. Tổng quan chương trình</h2>
+
+<h3>Bối cảnh</h3>
+<p>DSS Club và Lắp Đặt 247 đều thuộc <strong>hệ sinh thái DSS</strong>. DSS Club đã đồng ý hỗ trợ tích hợp pop-up miễn phí, không phát sinh chi phí. Đây là lợi thế lớn giúp tiếp cận trực tiếp đội thợ hiện tại của DSS.</p>
+
+<h3>Mục tiêu</h3>
+<table>
+<tr><th>Chỉ tiêu</th><th>Target</th></tr>
+<tr><td>Số thợ đăng ký mới</td><td><strong>500 thợ</strong> (HCM + HN)</td></tr>
+<tr><td>Tỷ lệ chuyển đổi Pop-up → Đăng ký</td><td>>= 8%</td></tr>
+<tr><td>Tỷ lệ kích hoạt (hoàn thành đơn đầu tiên)</td><td>>= 40%</td></tr>
+<tr><td>Tỷ lệ giữ chân sau 3 tháng</td><td>>= 60%</td></tr>
+<tr><td>Chi phí mỗi thợ (CAC)</td><td><= 300,000 VND</td></tr>
+</table>
+
+<h3>Đối tượng</h3>
+<ul>
+<li><strong>Primary:</strong> Thợ lắp đặt (điều hòa, camera, điện, nước) đang dùng DSS Club</li>
+<li><strong>Khu vực:</strong> HCM và HN (tối đa 500 thợ cho 2 khu vực)</li>
+<li><strong>Ràng buộc:</strong> DSS Club KHÔNG có phân loại user → Pop-up hiển thị cho TẤT CẢ người dùng → Cần thiết kế để thợ TỰ NHẬN DIỆN mình</li>
+</ul>
+
+<h3>Thời gian</h3>
+<ul>
+<li><strong>Pilot:</strong> 4 tuần (tuần 1-4)</li>
+<li><strong>Scale:</strong> Tùy theo KPI pilot</li>
+</ul>
+
+<h3>Ngân sách</h3>
+<ul>
+<li>300,000 VND/thợ x 500 thợ = <strong>150,000,000 VND</strong> (pilot)</li>
+<li>Ngân sách tối đa tài khoản tạm giữ: <strong>50,000,000 VND</strong></li>
+<li>Bao gồm: 200K tài khoản khả dụng + 100K tài khoản tạm giữ</li>
+</ul>
+</div>
+
+<!-- ==================== SECTION 2 ==================== -->
+<div class="section" id="s2">
+<h2>2. Giá trị nổi bật của 247 cho Thợ</h2>
+<div class="callout">Đây là những USP (Unique Selling Points) thực tế của nền tảng 247, dùng làm nền tảng cho mọi nội dung truyền thông trong chương trình promotion.</div>
+
+<h3>2.1. Nhận đơn thông minh - Không phải tự tìm khách</h3>
+<table>
+<tr><th>Giá trị</th><th>Chi tiết</th></tr>
+<tr><td>Nguồn đơn dồi dào</td><td>Đơn từ mạng lưới đại lý MD, khách hàng lẻ, tương lai tích hợp API với sàn TMĐT</td></tr>
+<tr><td>Thuật toán phân bổ công bằng</td><td>Trọng số: 40% khoảng cách + 40% đơn đang xử lý + 20% điểm KPI</td></tr>
+<tr><td>Ưu tiên thợ mới</td><td>Thợ mới đăng ký được cộng thêm 5 điểm ưu tiên để dễ nhận đơn đầu tiên</td></tr>
+<tr><td>Rollover thông minh</td><td>Thợ không phản hồi trong 120 giây → đơn tự chuyển cho thợ phù hợp tiếp theo</td></tr>
+<tr><td>Cam kết đơn đầu tiên</td><td>Thợ mới nhận ít nhất 1 đơn trong 7 ngày, nếu không → 247 tạo "đơn hạt giống" hoặc đền bù 100K tín dụng</td></tr>
+</table>
+
+<h3>2.2. Tối ưu thu nhập - Bảo vệ giá</h3>
+<table>
+<tr><th>Giá trị</th><th>Chi tiết</th></tr>
+<tr><td>Không đấu giá ngược</td><td>App niêm yết giá minh bạch, KHÔNG để thợ tự dìm giá cạnh tranh</td></tr>
+<tr><td>Phí sàn 5% chỉ trên tiền công</td><td>Không thu phí trên vật tư - thợ giữ 100% chi phí vật tư/phụ phí</td></tr>
+<tr><td>Không cọc đầu vào</td><td>Không yêu cầu nạp tiền cọc trước khi đăng ký</td></tr>
+<tr><td>Chiết khấu mua thiết bị DSS</td><td>Thợ thăng hạng (Đồng → Bạc → Vàng) được giảm 5-15% khi mua Camera, đầu ghi từ DSS</td></tr>
+</table>
+
+<h3>2.3. Thanh toán minh bạch</h3>
+<table>
+<tr><th>Giá trị</th><th>Chi tiết</th></tr>
+<tr><td>Đối soát rõ ràng</td><td>Mỗi giao dịch hiển thị chi tiết: Tiền công, Phát sinh, Phí sàn, Thuế TNCN, Thực nhận</td></tr>
+<tr><td>Đa dạng luồng thanh toán</td><td>Tiền mặt: thợ thu trực tiếp. Chuyển khoản: ghi vào tài khoản khả dụng để rút</td></tr>
+</table>
+
+<h3>2.4. Bảo vệ & Hỗ trợ thợ</h3>
+<table>
+<tr><th>Giá trị</th><th>Chi tiết</th></tr>
+<tr><td>Bảo vệ KPI oan</td><td>Khách không có nhà, đổi lịch, từ chối → thợ không bị trừ điểm, không mất tiền</td></tr>
+<tr><td>Giải quyết tranh chấp 4 cấp</td><td>Nền tảng làm trọng tài trung lập, xử lý dựa trên bằng chứng</td></tr>
+<tr><td>Hỗ trợ thợ thay thế</td><td>Nếu thợ trước bỏ dở, 247 tìm thợ thay thế</td></tr>
+</table>
+
+<h3>2.5. Xây dựng "Hồ sơ năng lực số"</h3>
+<table>
+<tr><th>Giá trị</th><th>Chi tiết</th></tr>
+<tr><td>Huy hiệu DSS Elite</td><td>Thợ từ DSS Club được huy hiệu riêng, khởi điểm 4.0 sao, ưu tiên top 3</td></tr>
+<tr><td>KPI 5 yếu tố</td><td>Tỷ lệ nhận đơn + Đơn hoàn thành + Đánh giá khách + Kỷ luật + Bài kiểm tra</td></tr>
+<tr><td>Digital Portfolio</td><td>Lưu trữ lịch sử thi công, chứng chỉ, đánh giá → đủ điều kiện nhận dự án B2B lớn</td></tr>
+<tr><td>Đào tạo & Trang bị</td><td>Bài test chuyên môn đầu vào, cấp đồng phục + túi đồ nghề chuyên dụng</td></tr>
+</table>
+
+<div class="callout"><strong>Tóm tắt USP cho truyền thông:</strong> Nền tảng giúp thợ tiết kiệm 40% thời gian tìm khách, bảo vệ giá, phân bổ đơn công bằng, thanh toán minh bạch, và xây dựng hồ sơ nghề nghiệp số - tất cả không cọc, không ràng buộc.</div>
+</div>
+
+<!-- ==================== SECTION 3 ==================== -->
+<div class="section" id="s3">
+<h2>3. Cơ chế thưởng chi tiết</h2>
+
+<h3>3.1. Miễn phí sàn 3 tháng (Tháng 1-3)</h3>
+<table>
+<tr><th>Hạng mục</th><th>Chi tiết</th></tr>
+<tr><td>Phí sàn bình thường</td><td>5% giá trị đơn (chỉ tính trên tiền công, không tính vật tư)</td></tr>
+<tr><td>Áp dụng</td><td>Miễn 100% phí sàn trong 3 tháng đầu</td></tr>
+<tr><td>Điều kiện</td><td>Đăng ký thành công + Xác minh CCCD (thủ công)</td></tr>
+<tr><td>Tâm lý học</td><td><strong>Zero-Price Effect</strong> - "Miễn phí" có sức hút gấp 3-5 lần so với "giảm 95%"</td></tr>
+</table>
+<div class="callout-warn"><strong>Lưu ý vận hành:</strong> Hệ thống vẫn ghi nhận phí sàn 5% trong sổ sách, nhưng đặt trạng thái "Miễn phí khuyến mại" để đối soát.</div>
+
+<h3>3.2. Thưởng 200,000 VND vào Tài khoản Khả Dụng (Tháng 4)</h3>
+<table>
+<tr><th>Hạng mục</th><th>Chi tiết</th></tr>
+<tr><td>Số tiền</td><td>200,000 VND</td></tr>
+<tr><td>Thời điểm</td><td>Đầu tháng thứ 4 (sau khi hết miễn phí sàn)</td></tr>
+<tr><td>Tài khoản</td><td>Tài khoản khả dụng - dùng để trừ phí sàn 5%</td></tr>
+<tr><td>Tâm lý học</td><td><strong>Endowment Effect</strong> - Khi đã "sở hữu" 200K, thợ sẽ không muốn rời đi</td></tr>
+</table>
+<h4>Ví dụ tính toán:</h4>
+<ul>
+<li>Thợ làm 10 đơn/tháng, trung bình 500K/đơn</li>
+<li>Phí sàn 5% = 25K/đơn x 10 đơn = 250K/tháng</li>
+<li>200K bonus ≈ bù được ~0.8 tháng phí sàn → Thợ cảm giác được miễn phí thêm</li>
+</ul>
+
+<h3>3.3. Thưởng 100,000 VND vào Tài khoản Tạm Giữ (Mở khóa sau 10 đơn)</h3>
+<table>
+<tr><th>Hạng mục</th><th>Chi tiết</th></tr>
+<tr><td>Số tiền</td><td>100,000 VND</td></tr>
+<tr><td>Tài khoản</td><td>Tài khoản tạm giữ (KHÔNG rút được cho đến khi đạt điều kiện)</td></tr>
+<tr><td>Điều kiện mở khóa</td><td>Hoàn thành 10 đơn hợp lệ</td></tr>
+<tr><td>Thời hạn</td><td>90 ngày kể từ ngày đăng ký</td></tr>
+<tr><td>Ngân sách tối đa</td><td>50,000,000 VND (tương đương 500 thợ)</td></tr>
+<tr><td>Tâm lý học</td><td><strong>Goal-Gradient Effect</strong> - Càng gần 10 đơn, thợ càng cố gắng</td></tr>
+</table>
+
+<h4>Tiêu chí "đơn hợp lệ":</h4>
+<ul>
+<li>Đơn hoàn thành đầy đủ</li>
+<li>Có hình ảnh nghiệm thu đầy đủ</li>
+<li>Có đánh giá từ phía khách hàng</li>
+<li>Không có khiếu nại nào xảy ra</li>
+</ul>
+
+<!-- INTERACTIVE DEMO: Unlock progress -->
+<div class="demo-wrapper">
+<div class="demo-label">Interactive Demo</div>
+<div class="demo-phone">
+<div class="unlock-card">
+  <div class="unlock-header">
+    <span class="unlock-header-title">🔒 MỞ KHÓA THƯỞNG</span>
+    <span class="unlock-amount" id="unlockAmount">100,000 VND</span>
+  </div>
+  <div class="unlock-body">
+    <div class="progress-info">
+      <div class="progress-count" id="progressCount">8<span>/10 đơn</span></div>
+      <div class="progress-label" id="progressLabel">Còn 2 đơn nữa!</div>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width:80%"></div></div>
+    <div class="progress-message" id="progressMsg">Còn 2 đơn nữa để mở khóa!</div>
+    <div class="progress-deadline" id="progressDeadline">⏰ Còn 23 ngày</div>
+    <div class="slider-wrapper">
+      <div class="slider-label">Kéo thay đổi số đơn</div>
+      <input type="range" class="slider-input" id="orderSlider" min="0" max="10" value="8" oninput="updateProgress(this.value)">
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="callout">
+<strong>Tâm lý học áp dụng:</strong><br>
+- <strong>Zeigarnik Effect:</strong> Thanh tiến trình dở dang khiến thợ muốn hoàn thành<br>
+- <strong>Loss Aversion:</strong> Hiển thị "Còn X ngày" tạo áp lực mất 100K nếu không hành động<br>
+- <strong>Goal-Gradient Effect:</strong> Càng gần mục tiêu, tốc độ hoàn thành càng nhanh
+</div>
+
+<h3>3.4. Tổng hợp dòng tiền</h3>
+<table>
+<tr><th>Giai đoạn</th><th>Tháng 1-3</th><th>Tháng 4</th><th>Tháng 5+</th></tr>
+<tr><td>Phí sàn</td><td>Miễn phí 100%</td><td>Trừ từ 200K bonus</td><td>Thợ tự trả</td></tr>
+<tr><td>TK khả dụng</td><td>0</td><td>+200,000 VND</td><td>0</td></tr>
+<tr><td>TK tạm giữ</td><td>+100,000 VND (khóa)</td><td>Đang tiến trình</td><td>Mở khóa khi đạt 10 đơn</td></tr>
+<tr><td><em>Cảm nhận của thợ</em></td><td><em>"Hoàn toàn miễn phí"</em></td><td><em>"Vẫn được hỗ trợ"</em></td><td><em>"Đã quen, có thu nhập ổn định"</em></td></tr>
+</table>
+</div>
+
+<!-- ==================== SECTION 4 ==================== -->
+<div class="section" id="s4">
+<h2>4. Kịch bản Pop-up trên DSS Club</h2>
+
+<h3>4.1. Ràng buộc kỹ thuật</h3>
+<ul>
+<li>DSS Club <strong>KHÔNG</strong> phân loại người dùng (thợ vs. khách hàng vs. đại lý)</li>
+<li>Pop-up hiển thị cho <strong>TẤT CẢ</strong> người dùng</li>
+<li>Cần thiết kế để thợ <strong>TỰ NHẬN DIỆN</strong> mình ngay từ bước đầu</li>
+<li>DSS Club đã đồng ý tích hợp, <strong>KHÔNG</strong> phát sinh chi phí (cùng hệ sinh thái DSS)</li>
+</ul>
+
+<h3>4.2. Pop-up - Màn hình 1: Lọc đối tượng</h3>
+
+<!-- INTERACTIVE DEMO: Popup 1 -->
+<div class="demo-wrapper">
+<div class="demo-label">Interactive Demo - Màn hình 1</div>
+<div class="demo-phone">
 <div class="popup-overlay">
   <div class="popup-card">
     <button class="popup-close">✕</button>
     <div class="popup-badge">Lắp Đặt 247</div>
     <div class="popup-title">Bạn là Thợ Lắp Đặt?</div>
-    <div class="popup-subtitle">
-      Lắp Đặt 247 đang tìm thợ chuyên nghiệp.<br>
-      <strong>Miễn phí sàn 3 tháng + Thưởng 300K.</strong>
-    </div>
-    <div style="font-size:13px;color:#636e72;margin-bottom:12px;font-weight:500;">Bạn là thợ ngành nào?</div>
+    <div class="popup-subtitle">Lắp Đặt 247 đang tìm thợ chuyên nghiệp.<br><strong>Miễn phí sàn 3 tháng + Thưởng 300K.</strong></div>
+    <div style="font-size:12px;color:#636e72;margin-bottom:10px;font-weight:500;">Bạn là thợ ngành nào?</div>
     <div class="trade-grid">
       <button class="trade-btn" onclick="selectTrade(this)"><span class="icon">❄️</span> Điều hòa</button>
       <button class="trade-btn" onclick="selectTrade(this)"><span class="icon">📹</span> Camera</button>
@@ -647,12 +493,21 @@ h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
     <button class="skip-btn">Tôi không phải thợ ✕</button>
   </div>
 </div>
+</div>
+</div>
 
-<!-- ======================================= -->
-<!-- SECTION: POP-UP MÀN HÌNH 2             -->
-<!-- ======================================= -->
-<div class="section-label">4.3 Pop-up - Màn hình 2: Giá trị & CTA</div>
+<p><strong>Tâm lý học:</strong></p>
+<ul>
+<li><strong>Commitment & Consistency:</strong> Khi chọn ngành, thợ đã "cam kết" bản thân là thợ → tăng tỷ lệ hoàn thành đăng ký</li>
+<li>Nút "Tôi không phải thợ" giảm nhiễu (noise) và tăng chất lượng lead</li>
+</ul>
 
+<h3>4.3. Pop-up - Màn hình 2: Giá trị & CTA chính</h3>
+
+<!-- INTERACTIVE DEMO: Popup 2 -->
+<div class="demo-wrapper">
+<div class="demo-label">Interactive Demo - Màn hình 2</div>
+<div class="demo-phone">
 <div class="popup-overlay">
   <div class="popup-card">
     <button class="popup-close">✕</button>
@@ -669,141 +524,285 @@ h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
     <button class="cta-primary">ĐĂNG KÝ NGAY - MIỄN PHÍ</button>
   </div>
 </div>
-
-<!-- ======================================= -->
-<!-- SECTION: MỞ KHÓA THƯỞNG (Interactive)  -->
-<!-- ======================================= -->
-<div class="section-label">3.3 Tiến trình Mở khóa thưởng 100K (Interactive)</div>
-
-<div class="unlock-card">
-  <div class="unlock-header">
-    <span class="unlock-header-title">🔒 MỞ KHÓA THƯỞNG</span>
-    <span class="unlock-amount" id="unlockAmount">100,000 VND</span>
-  </div>
-  <div class="unlock-body">
-    <div class="progress-info">
-      <div class="progress-count" id="progressCount">8<span>/10 đơn</span></div>
-      <div class="progress-label" id="progressLabel">Còn 2 đơn nữa!</div>
-    </div>
-    <div class="progress-bar-bg">
-      <div class="progress-bar-fill" id="progressBar" style="width:80%"></div>
-    </div>
-    <div class="progress-message" id="progressMsg">Còn 2 đơn nữa để mở khóa!</div>
-    <div class="progress-deadline" id="progressDeadline">⏰ Còn 23 ngày</div>
-
-    <div class="slider-wrapper">
-      <div class="slider-label">Demo: Kéo thay đổi số đơn</div>
-      <input type="range" class="slider-input" id="orderSlider" min="0" max="10" value="8" oninput="updateProgress(this.value)">
-    </div>
-  </div>
+</div>
 </div>
 
-<!-- ======================================= -->
-<!-- SECTION: BANNER + APP HOME CARD         -->
-<!-- ======================================= -->
-<div class="section-label">6.3 App 247 - Trang chủ thợ</div>
+<p><strong>Tâm lý học:</strong></p>
+<ul>
+<li><strong>Anchoring:</strong> "Tiết kiệm ~750K" neo giá trị cao trước</li>
+<li><strong>Bandwagon:</strong> "1,247 thợ đã tham gia" (số real-time hoặc milestone gần nhất)</li>
+<li><strong>Scarcity:</strong> "tuần này" tạo cảm giác có thời hạn</li>
+<li><strong>Zero-Price Effect:</strong> "MIỄN PHÍ" trong CTA</li>
+</ul>
 
+<h3>4.4. Tần suất hiển thị Pop-up</h3>
+<table>
+<tr><th>Lần</th><th>Thời điểm</th><th>Điều kiện</th></tr>
+<tr><td>Lần 1</td><td>Mở app DSS Club</td><td>Tất cả user chưa thấy pop-up</td></tr>
+<tr><td>Lần 2</td><td>Sau 3 ngày</td><td>User đã thấy nhưng chưa click</td></tr>
+<tr><td>Lần 3</td><td>Sau 7 ngày</td><td>User đã click nhưng chưa đăng ký xong</td></tr>
+<tr><td>Sau đó</td><td>Không hiện nữa</td><td>Tránh gây phiền - đánh dấu "dismissed"</td></tr>
+</table>
+<div class="callout-warn">Nếu user chọn "Tôi không phải thợ" → <strong>KHÔNG</strong> hiện lại.</div>
+</div>
+
+<!-- ==================== SECTION 5 ==================== -->
+<div class="section" id="s5">
+<h2>5. Phễu chuyển đổi</h2>
+
+<h3>5.1. Funnel tổng thể</h3>
+<table>
+<tr><th>Giai đoạn</th><th>Mô tả</th><th>Target</th><th style="background:#006D77">Màu</th></tr>
+<tr><td><strong>AWARENESS</strong></td><td>Pop-up DSS Club - 100% user DSS</td><td>-</td><td style="background:var(--primary);color:white;text-align:center">●</td></tr>
+<tr><td><strong>INTEREST</strong></td><td>Chọn ngành nghề</td><td>25%</td><td style="background:var(--primary);color:white;text-align:center">●</td></tr>
+<tr><td><strong>CONVERSION</strong></td><td>Đăng ký App 247</td><td>40% của Interest</td><td style="background:var(--secondary);text-align:center">●</td></tr>
+<tr><td><strong>ACTIVATION</strong></td><td>Đơn đầu tiên trong 7 ngày</td><td>50% của Conversion</td><td style="background:var(--secondary);text-align:center">●</td></tr>
+<tr><td><strong>RETENTION</strong></td><td>10 đơn hợp lệ / 90 ngày</td><td>60% của Activation</td><td style="background:var(--success);color:white;text-align:center">●</td></tr>
+<tr><td><strong>REFERRAL</strong></td><td>Chưa triển khai pilot này</td><td>Đánh giá sau pilot</td><td style="background:#E2E8F0;text-align:center">●</td></tr>
+</table>
+
+<h3>5.2. Chỉ số funnel và hành động</h3>
+<table>
+<tr><th>Giai đoạn</th><th>Chỉ số</th><th>Target</th><th>Hành động nếu dưới target</th></tr>
+<tr><td>Awareness → Interest</td><td>Click rate pop-up</td><td>>= 25%</td><td>A/B test tiêu đề, hình ảnh</td></tr>
+<tr><td>Interest → Conversion</td><td>Tỷ lệ hoàn thành đăng ký</td><td>>= 40%</td><td>Giảm bước đăng ký, hỗ trợ Zalo</td></tr>
+<tr><td>Conversion → Activation</td><td>Đơn đầu tiên trong 7 ngày</td><td>>= 50%</td><td>Push noti "Đơn gần bạn", cam kết đơn đầu tiên</td></tr>
+<tr><td>Activation → Retention</td><td>10 đơn hợp lệ trong 90 ngày</td><td>>= 60%</td><td>Gamification mở khóa thưởng, milestone bonus</td></tr>
+</table>
+</div>
+
+<!-- ==================== SECTION 6 ==================== -->
+<div class="section" id="s6">
+<h2>6. Kịch bản nội dung</h2>
+
+<h3>6.1. Push Notification (sau đăng ký)</h3>
+
+<!-- INTERACTIVE DEMO: Push Notifications -->
+<div class="demo-wrapper">
+<div class="demo-label">Interactive Demo - Push Notifications</div>
+<div class="demo-phone">
+  <div class="push-notif"><div class="notif-icon">247</div><div class="notif-content"><div class="notif-app">Lắp Đặt 247</div><div class="notif-text">Chào mừng Anh Minh! Bạn đã được miễn phí sàn + huy hiệu DSS Elite. Xem đơn gần bạn ngay 👉</div></div><div class="notif-time">Ngày 1</div></div>
+  <div class="push-notif"><div class="notif-icon">247</div><div class="notif-content"><div class="notif-app">Lắp Đặt 247</div><div class="notif-text">Có 5 đơn Điều hòa cách bạn 3km đang chờ nhận. Miễn phí sàn - bạn giữ trọn 100%!</div></div><div class="notif-time">Ngày 3</div></div>
+  <div class="push-notif"><div class="notif-icon">247</div><div class="notif-content"><div class="notif-app">Lắp Đặt 247</div><div class="notif-text">Anh Minh ơi, cam kết đơn đầu tiên trong 7 ngày! Nhận đơn ngay hoặc nhận 100K tín dụng.</div></div><div class="notif-time">Ngày 7</div></div>
+</div>
+</div>
+
+<h3>6.2. Zalo OA Message</h3>
+<h4>Template đăng ký thành công:</h4>
+<div class="callout">
+Chúc mừng [Tên] đã tham gia Lắp Đặt 247!<br>
+Quyền lợi của bạn:<br>
+- Miễn phí sàn 3 tháng (còn [X] ngày)<br>
+- Huy hiệu DSS Elite - ưu tiên nhận đơn<br>
+- 200K vào tài khoản tháng 4<br>
+- 100K mở khóa sau 10 đơn hợp lệ<br>
+Nhận đơn đầu tiên ngay: [link]
+</div>
+
+<h4>Template nhắc nhở milestone:</h4>
+<div class="callout">
+[Tên] ơi, bạn đã hoàn thành [X]/10 đơn!<br>
+Còn [Y] đơn nữa để mở khóa 100,000 VND.<br>
+⏰ Còn [Z] ngày. Xem đơn mới: [link]
+</div>
+
+<h3>6.3. Nội dung trên App 247 - Trang chủ thợ</h3>
+
+<!-- INTERACTIVE DEMO: App Home -->
+<div class="demo-wrapper">
+<div class="demo-label">Interactive Demo - App Trang Chủ Thợ</div>
+<div class="demo-phone">
 <div class="app-home">
   <div class="app-status-bar">
     <div class="app-greeting">Xin chào, Anh Minh 👋</div>
     <div class="elite-badge">🏅 DSS ELITE</div>
   </div>
-
   <div class="app-banner">
     <div class="banner-item">✅ Miễn phí sàn <strong style="margin-left:4px">Còn 67 ngày</strong></div>
     <div class="banner-divider"></div>
     <div class="banner-item">🔒 Mở khóa <strong style="margin-left:4px">3/10 đơn</strong></div>
   </div>
-
   <div class="promo-card">
-    <div class="promo-card-header">
-      <h3>CHƯƠNG TRÌNH ƯU ĐÃI THỢ MỚI</h3>
-    </div>
+    <div class="promo-card-header"><h3 style="margin:0;border:0;padding:0">CHƯƠNG TRÌNH ƯU ĐÃI THỢ MỚI</h3></div>
     <div class="promo-card-body">
-      <div class="promo-row">
-        <div class="promo-row-left"><span class="emoji">✅</span> Miễn phí sàn</div>
-        <div class="promo-row-right"><span class="tag-active">Còn 67 ngày</span></div>
-      </div>
-      <div class="promo-row">
-        <div class="promo-row-left"><span class="emoji">💰</span> 200K thưởng</div>
-        <div class="promo-row-right"><span class="tag-pending">Tháng 4</span></div>
-      </div>
-      <div class="promo-row">
-        <div class="promo-row-left"><span class="emoji">🔒</span> Mở khóa 100K</div>
-        <div class="promo-row-right"><span class="tag-locked">3/10 đơn</span></div>
-      </div>
-      <div class="promo-row">
-        <div class="promo-row-left"><span class="emoji">🏅</span> DSS Elite</div>
-        <div class="promo-row-right"><span class="tag-active">Đang hoạt động</span></div>
-      </div>
-      <div class="mini-progress">
-        <div class="mini-progress-fill" style="width:30%"></div>
-      </div>
-      <div class="mini-progress-text">
-        <span>3/10 đơn hợp lệ</span>
-        <span>30%</span>
-      </div>
+      <div class="promo-row"><div class="promo-row-left"><span class="emoji">✅</span> Miễn phí sàn</div><div class="promo-row-right"><span class="tag-active">Còn 67 ngày</span></div></div>
+      <div class="promo-row"><div class="promo-row-left"><span class="emoji">💰</span> 200K thưởng</div><div class="promo-row-right"><span class="tag-pending">Tháng 4</span></div></div>
+      <div class="promo-row"><div class="promo-row-left"><span class="emoji">🔒</span> Mở khóa 100K</div><div class="promo-row-right"><span class="tag-locked">3/10 đơn</span></div></div>
+      <div class="promo-row"><div class="promo-row-left"><span class="emoji">🏅</span> DSS Elite</div><div class="promo-row-right"><span class="tag-active">Đang hoạt động</span></div></div>
+      <div class="mini-progress"><div class="mini-progress-fill" style="width:30%"></div></div>
+      <div class="mini-progress-text"><span>3/10 đơn hợp lệ</span><span>30%</span></div>
     </div>
     <button class="cta-secondary">XEM ĐƠN GẦN BẠN</button>
   </div>
 </div>
-
-<!-- ======================================= -->
-<!-- SECTION: PUSH NOTIFICATIONS             -->
-<!-- ======================================= -->
-<div class="section-label">6.1 Push Notification</div>
-
-<div class="notif-wrapper">
-  <div class="push-notif">
-    <div class="notif-icon">247</div>
-    <div class="notif-content">
-      <div class="notif-app">Lắp Đặt 247</div>
-      <div class="notif-text">Chào mừng Anh Minh! Bạn đã được miễn phí sàn + huy hiệu DSS Elite. Xem đơn gần bạn ngay 👉</div>
-    </div>
-    <div class="notif-time">Ngày 1</div>
-  </div>
+</div>
+</div>
 </div>
 
-<div class="notif-wrapper">
-  <div class="push-notif">
-    <div class="notif-icon">247</div>
-    <div class="notif-content">
-      <div class="notif-app">Lắp Đặt 247</div>
-      <div class="notif-text">Có 5 đơn Điều hòa cách bạn 3km đang chờ nhận. Miễn phí sàn - bạn giữ trọn 100%!</div>
-    </div>
-    <div class="notif-time">Ngày 3</div>
-  </div>
+<!-- ==================== SECTION 7 ==================== -->
+<div class="section" id="s7">
+<h2>7. Xử lý phản đối</h2>
+
+<h3>7.1. Bảng xử lý phản đối thường gặp</h3>
+<table>
+<tr><th style="min-width:180px">Phản đối</th><th>Phân tích tâm lý</th><th>Cách xử lý</th></tr>
+<tr><td>"Tôi đã có đủ khách rồi"</td><td><strong>Status-Quo Bias</strong></td><td>"Thêm kênh = thêm thu nhập. Miễn phí 3 tháng, không cọc, không ràng buộc."</td></tr>
+<tr><td>"App mới không biết có đơn không"</td><td><strong>Loss Aversion</strong></td><td>"247 cam kết đơn đầu tiên trong 7 ngày. Không có đơn → đền 100K."</td></tr>
+<tr><td>"Phí sàn 5% sau 3 tháng là đắt"</td><td><strong>Anchoring</strong></td><td>"5% chỉ tính trên tiền công. Đơn 500K → phí chỉ 25K. 10 đơn/tháng = 5 triệu doanh thu."</td></tr>
+<tr><td>"Đăng ký phức tạp quá"</td><td><strong>Hick's Law</strong></td><td>"Chỉ 3 bước: SĐT → CCCD → Chọn ngành. Xong trong 2 phút."</td></tr>
+<tr><td>"Tôi không tin app mới"</td><td><strong>Social Proof</strong></td><td>"247 thuộc hệ sinh thái DSS. Thợ DSS Club được huy hiệu Elite, ưu tiên top 3."</td></tr>
+<tr><td>"Khách cứ gọi trực tiếp"</td><td><strong>Endowment Effect</strong></td><td>"App giúp nhận đơn từ khách mới, giá minh bạch không bị ép giá."</td></tr>
+<tr><td>"Sợ bị trừ điểm"</td><td><strong>Loss Aversion</strong> về KPI</td><td>"247 bảo vệ thợ: khách đổi lịch → không bị trừ điểm. Tranh chấp có trọng tài trung lập."</td></tr>
+</table>
+
+<h3>7.2. FAQ cho đội CSKH/Hotline</h3>
+<p><strong>Q: Miễn phí sàn là sao?</strong><br>A: Trong 3 tháng đầu, bạn nhận 100% giá trị đơn. Lắp Đặt 247 không thu phí sàn.</p>
+<p><strong>Q: 200K thưởng là tiền thật không?</strong><br>A: 200K được tặng vào tài khoản khả dụng đầu tháng thứ 4 để bù phí sàn 5%.</p>
+<p><strong>Q: 100K tạm giữ là gì?</strong><br>A: 100K cộng ngay khi đăng ký, chỉ mở khóa và rút về tài khoản ngân hàng sau khi hoàn thành 10 đơn hợp lệ trong 90 ngày.</p>
+<p><strong>Q: Thế nào là đơn hợp lệ?</strong><br>A: Đơn hoàn thành + ảnh nghiệm thu + đánh giá từ khách hàng + không có khiếu nại.</p>
+<p><strong>Q: Không đủ 10 đơn trong 90 ngày thì sao?</strong><br>A: 100K tạm giữ bị thu hồi. Bạn vẫn giữ 200K tài khoản khả dụng.</p>
+<p><strong>Q: Phí sàn 5% tính trên gì?</strong><br>A: Chỉ trên tiền công. Vật tư, phụ phí bạn giữ 100%.</p>
+<p><strong>Q: Từ DSS Club qua có được gì?</strong><br>A: Huy hiệu DSS Elite, khởi điểm 4.0 sao, ưu tiên top 3 kết quả tìm kiếm.</p>
 </div>
 
-<div class="notif-wrapper">
-  <div class="push-notif">
-    <div class="notif-icon">247</div>
-    <div class="notif-content">
-      <div class="notif-app">Lắp Đặt 247</div>
-      <div class="notif-text">Anh Minh ơi, cam kết đơn đầu tiên trong 7 ngày! Nhận đơn ngay hoặc nhận 100K tín dụng.</div>
-    </div>
-    <div class="notif-time">Ngày 7</div>
-  </div>
+<!-- ==================== SECTION 8 ==================== -->
+<div class="section" id="s8">
+<h2>8. Kế hoạch triển khai</h2>
+
+<h3>8.1. Timeline</h3>
+<table>
+<tr><th>Tuần</th><th>Nhiệm vụ</th><th>Phụ trách</th><th>Output</th></tr>
+<tr><td>T1</td><td>Thiết kế pop-up UI/UX</td><td>CBO + CTO</td><td>Mockup + API spec</td></tr>
+<tr><td>T1</td><td>Dev hệ thống tài khoản (khả dụng + tạm giữ) - <strong>cần dev mới</strong></td><td>CTO (Dev)</td><td>Feature hoàn thành</td></tr>
+<tr><td>T1</td><td>Soạn nội dung push noti + Zalo template</td><td>CBO (MKT)</td><td>Content approved</td></tr>
+<tr><td>T1</td><td>Thiết lập luồng xác minh CCCD thủ công</td><td>COO + CTO</td><td>SOP xác minh</td></tr>
+<tr><td>T2</td><td>Tích hợp pop-up vào DSS Club (không mất phí)</td><td>CTO (Dev)</td><td>Build test</td></tr>
+<tr><td>T2</td><td>Training đội CSKH FAQ</td><td>COO (QA & ĐT)</td><td>SOP + Quiz</td></tr>
+<tr><td>T3</td><td>Go pilot 10% user DSS Club (HCM + HN)</td><td>CBO + CTO</td><td>A/B test</td></tr>
+<tr><td>T3</td><td>Theo dõi funnel, fix drop-off</td><td>CBO + COO</td><td>Dashboard daily</td></tr>
+<tr><td>T4</td><td>Đánh giá KPI pilot, quyết định scale</td><td>BOD + CBO + COO</td><td>Báo cáo pilot</td></tr>
+</table>
+
+<h3>8.2. Phân công RACI</h3>
+<table>
+<tr><th>Nhiệm vụ</th><th>R</th><th>A</th><th>C</th><th>I</th></tr>
+<tr><td>Thiết kế cơ chế thưởng</td><td>COO</td><td>BOD</td><td>CBO, CTO</td><td>TCKT</td></tr>
+<tr><td>Nội dung pop-up & MKT</td><td>CBO (MKT)</td><td>CBO</td><td>COO</td><td>BOD</td></tr>
+<tr><td>Dev hệ thống tài khoản</td><td>CTO (Dev)</td><td>CTO</td><td>COO, CBO</td><td>BOD</td></tr>
+<tr><td>Tích hợp DSS Club</td><td>CTO</td><td>CTO</td><td>DSS Club PM</td><td>CBO</td></tr>
+<tr><td>Xác minh CCCD</td><td>COO</td><td>COO</td><td>CTO</td><td>BOD</td></tr>
+<tr><td>Vận hành & QA</td><td>COO</td><td>COO</td><td>CBO</td><td>BOD</td></tr>
+<tr><td>Đối soát tài chính</td><td>TCKT</td><td>CFO</td><td>COO</td><td>BOD</td></tr>
+</table>
 </div>
 
-</div><!-- /demo-page -->
+<!-- ==================== SECTION 9 ==================== -->
+<div class="section" id="s9">
+<h2>9. KPI</h2>
+
+<h3>9.1. KPI chính (Pilot 4 tuần)</h3>
+<table>
+<tr><th>KPI</th><th>Target</th><th>Đo lường</th><th>Tần suất</th></tr>
+<tr><td>Số thợ đăng ký (HCM + HN)</td><td><strong>500</strong></td><td>App 247 DB</td><td>Daily</td></tr>
+<tr><td>Tỷ lệ pop-up → đăng ký</td><td>>= 8%</td><td>Analytics</td><td>Daily</td></tr>
+<tr><td>Tỷ lệ kích hoạt (đơn đầu tiên trong 7 ngày)</td><td>>= 40%</td><td>App 247 DB</td><td>Weekly</td></tr>
+<tr><td>Tỷ lệ 10 đơn hợp lệ / 90 ngày</td><td>>= 60%</td><td>App 247 DB</td><td>Monthly</td></tr>
+<tr><td>CSAT thợ mới</td><td>>= 4.0/5.0</td><td>Khảo sát</td><td>Tuần 4</td></tr>
+<tr><td>CAC (Chi phí/thợ)</td><td><= 300K</td><td>TCKT</td><td>Tuần 4</td></tr>
+</table>
+
+<h3>9.2. KPI phụ (theo dõi)</h3>
+<table>
+<tr><th>KPI</th><th>Mục đích</th></tr>
+<tr><td>Thời gian đăng ký → đơn đầu tiên</td><td>Đo tốc độ kích hoạt</td></tr>
+<tr><td>Số đơn trung bình/thợ/tháng</td><td>Đo mức độ active</td></tr>
+<tr><td>Tỷ lệ thợ dùng hết 200K rồi nghỉ</td><td>Đo độ trục lợi</td></tr>
+<tr><td>Tỷ lệ thợ HCM vs HN</td><td>Đo phân bổ khu vực</td></tr>
+</table>
+</div>
+
+<!-- ==================== SECTION 10 ==================== -->
+<div class="section" id="s10">
+<h2>10. Rủi ro và chống trục lợi</h2>
+
+<h3>10.1. Rủi ro chính</h3>
+<table>
+<tr><th>Rủi ro</th><th>Mức độ</th><th>Giải pháp</th></tr>
+<tr><td><strong>Đăng ký giả</strong> - Tạo nhiều tài khoản lấy thưởng</td><td><span class="tag tag-cao">CAO</span></td><td>CCCD verification thủ công: 1 CCCD = 1 tài khoản</td></tr>
+<tr><td><strong>Cobra Effect</strong> - Thợ tự tạo đơn giả</td><td><span class="tag tag-cao">CAO</span></td><td>Chỉ tính đơn hợp lệ: 4 tiêu chí</td></tr>
+<tr><td><strong>Cannibalization</strong> - Thợ cũ đòi gói mới</td><td><span class="tag tag-tb">TRUNG BÌNH</span></td><td>Chỉ thợ ĐĂNG KÝ MỚI từ DSS Club</td></tr>
+<tr><td><strong>Rút rồi bỏ</strong> - Lấy 200K rồi nghỉ</td><td><span class="tag tag-tb">TRUNG BÌNH</span></td><td>200K chỉ trừ phí sàn, không rút tiền mặt</td></tr>
+<tr><td><strong>Budget vượt</strong></td><td><span class="tag tag-thap">THẤP</span></td><td>Cap 500 thợ, ngân sách tạm giữ max 50 triệu</td></tr>
+</table>
+
+<h3>10.2. Red flags cần cảnh báo</h3>
+<table>
+<tr><th>Dấu hiệu</th><th>Hành động</th></tr>
+<tr><td>Nhiều đơn từ 1 địa chỉ khách hàng</td><td>Review thủ công</td></tr>
+<tr><td>Hoàn thành 10 đơn trong < 5 ngày</td><td>Tạm giữ tài khoản, QA kiểm tra</td></tr>
+<tr><td>Đơn giá trị thấp bất thường (< 100K)</td><td>Không tính vào tiến trình</td></tr>
+<tr><td>Cùng 1 SĐT khách cho nhiều đơn</td><td>Flag + review</td></tr>
+<tr><td>Đơn không có ảnh nghiệm thu / đánh giá khách</td><td>Không tính vào tiến trình</td></tr>
+</table>
+</div>
+
+<!-- ==================== SECTION 11 ==================== -->
+<div class="section" id="s11">
+<h2>11. Câu hỏi đã xác nhận</h2>
+<div class="callout-confirmed">Các câu hỏi dưới đây đã được xác nhận ngày 2026-03-25.</div>
+
+<table>
+<tr><th>#</th><th>Câu hỏi</th><th>Trả lời</th><th>TT</th></tr>
+<tr><td>1</td><td>DSS Club đồng ý tích hợp pop-up? Chi phí?</td><td><strong>Đồng ý, không mất phí.</strong> Cùng hệ sinh thái DSS.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
+<tr><td>2</td><td>Hệ thống tài khoản có sẵn?</td><td><strong>Cần dev mới.</strong> CTO lên timeline.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
+<tr><td>3</td><td>CCCD verification tự động/thủ công?</td><td><strong>Thủ công.</strong> Đội vận hành xác minh.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
+<tr><td>4</td><td>200K cho rút tiền mặt?</td><td><strong>Dùng trừ phí sàn 5%.</strong> Tặng tháng thứ 4.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
+<tr><td>5</td><td>QA xác nhận đơn - tiêu chí?</td><td><strong>Hoàn thành + Ảnh nghiệm thu + Đánh giá khách + 0 khiếu nại.</strong></td><td><span class="tag tag-confirmed">✅</span></td></tr>
+<tr><td>6</td><td>100K tạm giữ - cơ chế?</td><td><strong>Mở khóa rút về tài khoản NH</strong> sau 10 đơn. Budget max 50 triệu.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
+<tr><td>7</td><td>Giới hạn thợ/khu vực?</td><td><strong>Tối đa 500 thợ</strong> cho HCM + HN.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
+<tr><td>8</td><td>Referral bonus?</td><td><strong>Chưa có.</strong> Đánh giá sau pilot.</td><td><span class="tag tag-confirmed">✅</span></td></tr>
+</table>
+</div>
+
+<!-- ==================== SECTION 12 ==================== -->
+<div class="section" id="s12">
+<h2>Phụ lục: Nguyên lý tâm lý học đã áp dụng</h2>
+<table>
+<tr><th>#</th><th>Nguyên lý</th><th>Mô tả</th><th>Áp dụng</th></tr>
+<tr><td>1</td><td><strong>Zero-Price Effect</strong></td><td>"Miễn phí" hấp dẫn gấp bội</td><td>CTA "MIỄN PHÍ", miễn phí sàn 3 tháng</td></tr>
+<tr><td>2</td><td><strong>Loss Aversion</strong></td><td>Mất mát đau hơn được lợi</td><td>"Còn X ngày", "100K sắp hết hạn"</td></tr>
+<tr><td>3</td><td><strong>Endowment Effect</strong></td><td>Đã có thì không muốn mất</td><td>200K vào tài khoản → cảm thấy "sở hữu"</td></tr>
+<tr><td>4</td><td><strong>Goal-Gradient</strong></td><td>Càng gần đích càng cố gắng</td><td>Thanh tiến trình 8/10 đơn</td></tr>
+<tr><td>5</td><td><strong>Zeigarnik Effect</strong></td><td>Việc dở dang ám ảnh</td><td>Thanh tiến trình dở dang trên app</td></tr>
+<tr><td>6</td><td><strong>Anchoring</strong></td><td>Số đầu tiên neo nhận thức</td><td>"Tiết kiệm 750K" trước phí sàn</td></tr>
+<tr><td>7</td><td><strong>Bandwagon</strong></td><td>Nhiều người làm → đúng</td><td>"1,247 thợ đã tham gia"</td></tr>
+<tr><td>8</td><td><strong>Scarcity</strong></td><td>Khan hiếm tăng giá trị</td><td>"Tuần này", giới hạn 500 thợ</td></tr>
+<tr><td>9</td><td><strong>Commitment & Consistency</strong></td><td>Cam kết → nhất quán</td><td>Chọn ngành = micro-commitment</td></tr>
+<tr><td>10</td><td><strong>Social Proof</strong></td><td>Tin người giống mình</td><td>Đánh giá thợ cùng ngành, huy hiệu Elite</td></tr>
+<tr><td>11</td><td><strong>Status-Quo Bias</strong></td><td>Thích giữ nguyên trạng</td><td>Xử lý phản đối "đã có đủ khách"</td></tr>
+<tr><td>12</td><td><strong>Cobra Effect</strong></td><td>Khuyến khích sai → hành vi xấu</td><td>Anti-fraud: chỉ tính đơn hợp lệ</td></tr>
+</table>
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center; padding:32px 0 16px; font-size:13px; color:#999;">
+  <p><strong>Người soạn:</strong> Tuyết Chinh (COO) + Claude AI &nbsp;|&nbsp; <strong>Review:</strong> CBO, CTO, BOD</p>
+  <p><strong>Trạng thái:</strong> Đã xác nhận - sẵn sàng triển khai &nbsp;|&nbsp; <strong>Lưu ý:</strong> Hệ thống tài khoản cần dev mới, CCCD thủ công, chưa có referral</p>
+</div>
+
+</div><!-- /container -->
 
 <script>
-// Trade selector
 function selectTrade(btn) {
   document.querySelectorAll('.trade-btn').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected');
 }
-
-// Unlock progress interactive
 function updateProgress(val) {
   val = parseInt(val);
   const pct = (val / 10) * 100;
   document.getElementById('progressBar').style.width = pct + '%';
   document.getElementById('progressCount').innerHTML = val + '<span>/10 đơn</span>';
-
   const remaining = 10 - val;
-
   if (val === 10) {
     document.getElementById('progressLabel').textContent = 'Hoàn thành!';
     document.getElementById('progressLabel').style.color = '#00B894';
@@ -812,7 +811,6 @@ function updateProgress(val) {
     document.getElementById('progressDeadline').innerHTML = '✅ Đã hoàn thành';
     document.getElementById('progressDeadline').style.color = '#00B894';
     document.getElementById('unlockAmount').style.color = '#00B894';
-    document.getElementById('progressBar').style.background = 'linear-gradient(90deg, #00B894, #00B894)';
   } else if (val === 0) {
     document.getElementById('progressLabel').textContent = 'Chưa bắt đầu';
     document.getElementById('progressLabel').style.color = '#999';
@@ -821,7 +819,6 @@ function updateProgress(val) {
     document.getElementById('progressDeadline').innerHTML = '⏰ Còn 90 ngày';
     document.getElementById('progressDeadline').style.color = '#e17055';
     document.getElementById('unlockAmount').style.color = '#FDB813';
-    document.getElementById('progressBar').style.background = 'linear-gradient(90deg, #008B98, #00B894)';
   } else {
     document.getElementById('progressLabel').textContent = 'Còn ' + remaining + ' đơn nữa!';
     document.getElementById('progressLabel').style.color = '#008B98';
@@ -831,10 +828,8 @@ function updateProgress(val) {
     document.getElementById('progressDeadline').innerHTML = '⏰ Còn ' + daysLeft + ' ngày';
     document.getElementById('progressDeadline').style.color = daysLeft <= 14 ? '#D63031' : '#e17055';
     document.getElementById('unlockAmount').style.color = '#FDB813';
-    document.getElementById('progressBar').style.background = 'linear-gradient(90deg, #008B98, #00B894)';
   }
 }
 </script>
-
 </body>
 </html>
